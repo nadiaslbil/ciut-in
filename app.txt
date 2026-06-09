@@ -1,0 +1,489 @@
+Buat aplikasi web modern bernama **Ciut.in** menggunakan **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, dan **shadcn/ui** dalam **satu project penuh** tanpa memisahkan frontend dan backend. Aplikasi harus siap deploy ke Vercel dan tidak menggunakan database, login, authentication, API berbayar, maupun layanan pihak ketiga yang memiliki batas penggunaan.
+
+# Tujuan Aplikasi
+
+Aplikasi berisi 3 tools utama yang seluruhnya harus berjalan gratis:
+
+1. Compress Image
+2. Remove Background
+3. Compress PDF
+
+Semua proses harus dilakukan secara lokal di browser pengguna semaksimal mungkin agar aplikasi ringan, cepat, gratis, dan tidak membebani server.
+
+---
+
+# Teknologi
+
+Gunakan:
+
+* Next.js 15 App Router
+* TypeScript
+* Tailwind CSS
+* shadcn/ui
+* browser-image-compression
+* @imgly/background-removal
+* pdf-lib
+* lucide-react
+* sonner
+
+Jangan gunakan:
+
+* Database
+* Supabase
+* Firebase
+* MongoDB
+* PostgreSQL
+* Clerk
+* Auth.js
+* API berbayar
+* Backend terpisah
+* Microservice
+* Sistem login
+* Penyimpanan file permanen
+
+Pastikan seluruh fitur dapat digunakan tanpa API Key.
+
+---
+
+# Desain
+
+Buat desain premium modern dengan nuansa ungu yang elegan dan profesional.
+
+Referensi visual:
+
+* Linear
+* Raycast
+* Stripe
+* Notion
+* Arc Browser
+* TinyPNG
+* iLovePDF
+
+Karakter desain:
+
+* Light Mode Only
+* Modern
+* Premium
+* Clean
+* Minimalis
+* Soft UI
+* Banyak whitespace
+* Rounded-xl hingga rounded-2xl
+* Shadow lembut
+* Border tipis
+* Responsif sempurna
+* Mobile First
+
+### Color Palette
+
+Background:
+
+#FAFAFA
+
+Card:
+
+#FFFFFF
+
+Primary:
+
+#7C3AED
+
+Primary Hover:
+
+#6D28D9
+
+Secondary:
+
+#A78BFA
+
+Accent:
+
+#C4B5FD
+
+Text:
+
+#0F172A
+
+Muted Text:
+
+#64748B
+
+Border:
+
+#E2E8F0
+
+Success:
+
+#16A34A
+
+Warning:
+
+#F59E0B
+
+Error:
+
+#DC2626
+
+### Gradient
+
+Gunakan gradient ungu secara halus:
+
+```css
+background: linear-gradient(
+  135deg,
+  #7C3AED 0%,
+  #8B5CF6 50%,
+  #A78BFA 100%
+);
+```
+
+### Visual Style
+
+* Jangan gunakan warna neon.
+* Jangan gunakan desain admin dashboard.
+* Jangan gunakan card yang terlalu kotak.
+* Jangan gunakan spacing yang sempit.
+* Gunakan banyak ruang kosong agar terasa premium.
+* Semua animasi harus halus.
+* Hover effect harus modern dan elegan.
+
+### Typography
+
+Gunakan font:
+
+Inter
+
+Hierarchy:
+
+* Hero Title: sangat besar dan tegas
+* Section Title: jelas dan modern
+* Body Text: nyaman dibaca
+* Muted Text: tidak terlalu kontras
+
+---
+
+# Layout Global
+
+Buat layout yang konsisten di seluruh aplikasi.
+
+## Navbar
+
+Sticky Navbar.
+
+Kiri:
+
+Logo:
+
+Ciut.in
+
+Logo menggunakan icon modern bernuansa ungu.
+
+Kanan:
+
+* Compress Image
+* Remove Background
+* Compress PDF
+
+Tambahkan:
+
+* Blur saat scroll
+* Border bawah tipis saat scroll
+* Animasi hover modern
+
+---
+
+# Homepage
+
+## Hero Section
+
+Judul:
+
+Compress, Clean & Optimize Files Instantly
+
+Subjudul:
+
+Free tools to compress images, remove image backgrounds, and optimize PDF files directly in your browser.
+
+CTA:
+
+* Compress Image
+* Explore Tools
+
+Tambahkan ilustrasi modern atau visual card preview di sisi kanan.
+
+Hero harus terlihat premium seperti landing page SaaS.
+
+---
+
+## Tools Section
+
+Tampilkan 3 kartu utama.
+
+### Compress Image
+
+Icon:
+Image
+
+Deskripsi:
+Reduce image size while maintaining visual quality.
+
+### Remove Background
+
+Icon:
+Scissors
+
+Deskripsi:
+Remove backgrounds automatically with AI.
+
+### Compress PDF
+
+Icon:
+FileText
+
+Deskripsi:
+Reduce PDF file size quickly and easily.
+
+Setiap card harus memiliki:
+
+* Icon besar
+* Judul
+* Deskripsi
+* Tombol Open Tool
+* Hover Animation
+* Shadow lembut
+
+---
+
+## Features Section
+
+Tampilkan keunggulan aplikasi:
+
+* 100% Free
+* No Login Required
+* Privacy First
+* Browser-Based Processing
+* Fast Processing
+* No Database Needed
+
+Gunakan icon dan card modern.
+
+---
+
+## Footer
+
+Tampilkan:
+
+* Logo
+* Nama aplikasi
+* Copyright
+* Deskripsi singkat
+
+Desain minimalis dan bersih.
+
+---
+
+# Halaman Compress Image
+
+Gunakan:
+
+browser-image-compression
+
+## Fitur
+
+* Drag & Drop Upload
+* Multi Upload
+* JPG
+* PNG
+* WEBP
+
+Tampilkan:
+
+* Preview gambar
+* Nama file
+* Ukuran asli
+* Ukuran hasil
+* Persentase penghematan
+
+Pilihan kualitas:
+
+* Low
+* Medium
+* High
+
+Tambahkan:
+
+* Progress Bar
+* Loading State
+* Success State
+* Error State
+
+Tombol:
+
+* Compress
+* Download
+
+UI harus modern dan nyaman digunakan.
+
+---
+
+# Halaman Remove Background
+
+Gunakan:
+
+@imgly/background-removal
+
+## Fitur
+
+* Upload Image
+* Drag & Drop
+* Before Preview
+* After Preview
+* Download PNG
+
+Gunakan checkerboard background untuk area transparan.
+
+Tambahkan:
+
+* Progress Indicator
+* Loading Animation Premium
+* Success State
+* Error State
+
+Layout before dan after harus berdampingan pada desktop.
+
+---
+
+# Halaman Compress PDF
+
+Gunakan:
+
+pdf-lib
+
+## Fitur
+
+* Upload PDF
+* Drag & Drop
+* Informasi file
+* Compression Result
+
+Tampilkan:
+
+* Original Size
+* Compressed Size
+* Saved Percentage
+
+Tambahkan:
+
+* Progress State
+* Success State
+* Error State
+
+Tombol:
+
+* Compress PDF
+* Download
+
+Gunakan tampilan yang konsisten dengan halaman lain.
+
+---
+
+# Komponen Reusable
+
+Buat komponen reusable berikut:
+
+* Navbar
+* Footer
+* UploadZone
+* ToolCard
+* PageHeader
+* ProgressBar
+* ResultCard
+* LoadingState
+* EmptyState
+* FilePreview
+* StatCard
+* GradientButton
+
+Semua harus reusable dan menggunakan TypeScript strict typing.
+
+---
+
+# UX
+
+Implementasikan:
+
+* Drag & Drop Animation
+* Skeleton Loading
+* Toast Notification
+* Error Handling
+* Success State
+* Progress Bar
+* Smooth Transition
+* Hover Animation
+* Loading Overlay
+
+Pastikan:
+
+* Tidak ada layout shift
+* Mobile friendly
+* Tablet friendly
+* Desktop friendly
+
+---
+
+# Struktur Folder
+
+src/
+├── app/
+│
+├── page.tsx
+│
+├── image-compressor/
+│ └── page.tsx
+│
+├── remove-background/
+│ └── page.tsx
+│
+├── pdf-compressor/
+│ └── page.tsx
+│
+├── components/
+│ ├── Navbar.tsx
+│ ├── Footer.tsx
+│ ├── UploadZone.tsx
+│ ├── ToolCard.tsx
+│ ├── ProgressBar.tsx
+│ ├── ResultCard.tsx
+│ ├── StatCard.tsx
+│ └── LoadingState.tsx
+│
+├── lib/
+│ ├── image.ts
+│ ├── pdf.ts
+│ └── remove-bg.ts
+│
+├── hooks/
+├── types/
+└── utils/
+
+---
+
+# Kualitas Kode
+
+* TypeScript Strict Mode
+* Clean Architecture
+* Reusable Components
+* Production Ready
+* Modular Code
+* No Mock Data
+* No Placeholder UI
+* No Database
+* No Authentication
+* No Admin Panel
+* No SEO
+* No Blog
+* No API Key
+* No Paid Service Dependency
+* Ready Deploy to Vercel
+
+Pastikan seluruh fitur benar-benar gratis digunakan, berjalan langsung di browser pengguna semaksimal mungkin, tidak membutuhkan API berbayar, dan dapat langsung di-deploy ke Vercel Hobby Plan tanpa konfigurasi tambahan.
