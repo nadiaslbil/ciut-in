@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ciut.in - Compress, Clean & Optimize Files Instantly",
-  description: "Free tools to compress images, remove image backgrounds, and optimize PDF files directly in your browser.",
+  title: "Ciut.in - Kecilkan, Bersihkan & Optimalkan File Secara Instan",
+  description: "Alat gratis untuk kompres gambar, hapus latar belakang, dan optimalkan file PDF langsung di browser Anda.",
 };
 
 export default function RootLayout({

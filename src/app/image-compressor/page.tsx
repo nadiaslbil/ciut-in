@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import UploadZone from "@/components/UploadZone";
 import ResultCard from "@/components/ResultCard";
@@ -29,9 +28,9 @@ export default function ImageCompressorPage() {
     try {
       const result = await compressImage(selectedFile, (p) => setProgress(p));
       setCompressedBlob(result);
-      toast.success("Image compressed successfully!");
+      toast.success("Gambar berhasil dikompres!");
     } catch (error) {
-      toast.error("Failed to compress image.");
+      toast.error("Gagal mengompres gambar.");
       setFile(null);
     } finally {
       setIsProcessing(false);
@@ -43,7 +42,7 @@ export default function ImageCompressorPage() {
     const url = URL.createObjectURL(compressedBlob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `optimized_${file.name}`;
+    a.download = `ciutin_${file.name}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -63,8 +62,8 @@ export default function ImageCompressorPage() {
       <main className="flex-grow py-10 bg-background">
         <div className="container mx-auto px-4">
           <PageHeader 
-            title="Compress Image" 
-            subtitle="Reduce image file size without losing quality. Fast, free, and secure."
+            title="Kompres Gambar" 
+            subtitle="Perkecil ukuran file gambar tanpa mengurangi kualitas secara signifikan. Cepat, gratis, dan aman."
           />
 
           {!file && (
@@ -72,7 +71,7 @@ export default function ImageCompressorPage() {
               <UploadZone 
                 onFilesSelected={handleFilesSelected}
                 accept="image/jpeg, image/png, image/webp"
-                subtitle="Support JPG, PNG, and WEBP. Max size 20MB."
+                subtitle="Mendukung format JPG, PNG, dan WEBP. Maksimal 20MB."
                 maxSize={20}
                 icon={<ImageIcon size={40} />}
               />
@@ -81,7 +80,7 @@ export default function ImageCompressorPage() {
 
           {isProcessing && (
             <div className="max-w-xl mx-auto bg-white p-12 rounded-3xl border border-border shadow-xl text-center">
-              <LoadingState message="Compressing your image..." />
+              <LoadingState message="Sedang mengompres gambar Anda..." />
               <ProgressBar progress={progress} className="mt-8" />
             </div>
           )}
@@ -98,7 +97,6 @@ export default function ImageCompressorPage() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

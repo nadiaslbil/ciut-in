@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import PageHeader from "@/components/PageHeader";
 import UploadZone from "@/components/UploadZone";
 import ResultCard from "@/components/ResultCard";
@@ -26,41 +25,41 @@ export default function PdfCompressorPage() {
     try {
       const result = await compressPdf(selectedFile);
       setCompressedBlob(result);
-      toast.success("PDF optimized successfully!");
+      toast.success("PDF berhasil dioptimalkan!");
     } catch (error) {
-      toast.error("Failed to optimize PDF.");
+      toast.error("Gagal mengoptimalkan PDF.");
       setFile(null);
     } finally {
       setIsProcessing(false);
     }
-  };
+    };
 
-  const handleDownload = () => {
+    const handleDownload = () => {
     if (!compressedBlob || !file) return;
     const url = URL.createObjectURL(compressedBlob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `optimized_${file.name}`;
+    a.download = `ciutin-opt_${file.name}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  };
+    };
 
-  const handleReset = () => {
+    const handleReset = () => {
     setFile(null);
     setCompressedBlob(null);
-  };
+    };
 
-  return (
+    return (
     <div className="flex flex-col min-h-screen">
       <Navbar />
-      
+
       <main className="flex-grow py-10 bg-background">
         <div className="container mx-auto px-4">
           <PageHeader 
-            title="Compress PDF" 
-            subtitle="Reduce PDF file size while preserving document quality. Optimized for sharing."
+            title="Kompres PDF" 
+            subtitle="Kurangi ukuran file PDF dengan tetap menjaga kualitas dokumen agar lebih mudah dibagikan."
           />
 
           {!file && (
@@ -68,7 +67,7 @@ export default function PdfCompressorPage() {
               <UploadZone 
                 onFilesSelected={handleFilesSelected}
                 accept="application/pdf"
-                subtitle="Support PDF files up to 50MB."
+                subtitle="Mendukung file PDF hingga 50MB."
                 maxSize={50}
                 icon={<FileText size={40} />}
               />
@@ -77,9 +76,10 @@ export default function PdfCompressorPage() {
 
           {isProcessing && (
             <div className="max-w-xl mx-auto bg-white p-12 rounded-3xl border border-border shadow-xl text-center">
-              <LoadingState message="Optimizing your PDF..." />
+              <LoadingState message="Sedang mengoptimalkan PDF Anda..." />
             </div>
           )}
+
 
           {compressedBlob && file && !isProcessing && (
             <ResultCard 
@@ -94,7 +94,6 @@ export default function PdfCompressorPage() {
         </div>
       </main>
 
-      <Footer />
     </div>
   );
 }

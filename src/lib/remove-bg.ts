@@ -15,9 +15,9 @@ export async function removeBg(
       progress: (key: string, current: number, total: number) => {
         if (onProgress) {
           // Map the internal keys to more user-friendly messages
-          const message = key.includes('compute') ? 'Processing' : 
-                          key.includes('model') ? 'Loading model' : 
-                          key.includes('wasm') ? 'Initializing' : key;
+          const message = key.includes('compute') ? 'Sedang memproses' : 
+                          key.includes('model') ? 'Memuat data' : 
+                          key.includes('wasm') ? 'Inisialisasi' : 'Mengolah';
           onProgress(`${message}: ${Math.round((current / total) * 100)}%`);
         }
       },
@@ -33,7 +33,7 @@ export async function removeBg(
     console.error("Background removal error:", error);
     // If it fails, it might be due to WASM/CDN issues
     if (error instanceof Error && (error.message.includes('fetch') || error.message.includes('magic word'))) {
-      throw new Error("Failed to load AI model. This usually happens due to network issues or CDN being unreachable. Please check your connection and try again.");
+      throw new Error("Gagal memuat sistem pemroses. Ini biasanya terjadi karena masalah koneksi atau server aset sedang sibuk. Silakan periksa koneksi internet Anda dan coba lagi.");
     }
     throw error;
   }

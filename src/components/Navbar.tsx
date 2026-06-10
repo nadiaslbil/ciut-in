@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 const navLinks = [
-  { name: "Compress Image", href: "/image-compressor", icon: ImageIcon },
-  { name: "Remove Background", href: "/remove-background", icon: Scissors },
-  { name: "Compress PDF", href: "/pdf-compressor", icon: FileText },
+  { name: "Kompres Gambar", href: "/image-compressor", icon: ImageIcon },
+  { name: "Hapus Latar Belakang", href: "/remove-background", icon: Scissors },
+  { name: "Kompres PDF", href: "/pdf-compressor", icon: FileText },
 ];
 
 export default function Navbar() {

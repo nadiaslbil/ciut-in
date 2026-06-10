@@ -19,8 +19,8 @@ export default function UploadZone({
   accept = "image/*",
   multiple = true,
   maxSize = 10,
-  title = "Drop your files here",
-  subtitle = "Support JPG, PNG, WEBP and PDF",
+  title = "Tarik dan lepas file di sini",
+  subtitle = "Mendukung format JPG, PNG, WEBP, dan PDF",
   icon = <Upload size={40} />,
 }: UploadZoneProps) {
   const [isDragging, setIsDragging] = useState(false);
@@ -43,7 +43,7 @@ export default function UploadZone({
     Array.from(files).forEach((file) => {
       // Basic size validation
       if (file.size > maxSize * 1024 * 1024) {
-        alert(`File ${file.name} is too large. Max size is ${maxSize}MB.`);
+        alert(`File ${file.name} terlalu besar. Batas maksimal adalah ${maxSize}MB.`);
         return;
       }
       validFiles.push(file);
@@ -108,7 +108,7 @@ export default function UploadZone({
       </p>
 
       <div className="mt-8 px-6 py-2 bg-white border border-border rounded-full text-sm font-semibold shadow-sm group-hover:shadow-md transition-shadow">
-        Choose Files
+        Pilih File
       </div>
       
       <div className="absolute inset-0 rounded-3xl pointer-events-none border-0 group-hover:border-2 border-primary/20 opacity-0 group-hover:opacity-100 transition-opacity" />

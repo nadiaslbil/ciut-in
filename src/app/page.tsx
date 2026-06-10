@@ -1,7 +1,6 @@
 "use client";
 
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import ToolCard from "@/components/ToolCard";
 import GradientButton from "@/components/GradientButton";
 import { Scissors, Image as ImageIcon, FileText, Zap, Shield, Rocket, Globe } from "lucide-react";
@@ -24,26 +23,26 @@ export default function Home() {
         <section id="tools" className="py-14 bg-white border-y border-border">
           <div className="container mx-auto px-4">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Our Processing Tools</h2>
-              <p className="text-lg text-muted-foreground">Everything you need to optimize your files in one place, powered by local AI.</p>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Pilihan Alat Optimasi</h2>
+              <p className="text-lg text-muted-foreground">Berbagai alat praktis untuk memperkecil ukuran file dan mengolah gambar secara cepat langsung dari browser.</p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <ToolCard 
-                title="Compress Image"
-                description="Reduce image size while maintaining visual quality. Supports JPG, PNG, and WEBP."
+                title="Kompres Gambar"
+                description="Perkecil ukuran file JPG, PNG, dan WEBP tanpa mengurangi kualitas visual secara signifikan."
                 href="/image-compressor"
                 icon={ImageIcon}
               />
               <ToolCard 
-                title="Remove Background"
-                description="Remove backgrounds automatically with AI. Get high-quality transparent PNGs in seconds."
+                title="Hapus Latar Belakang"
+                description="Pisahkan objek dari latar belakang secara otomatis dan dapatkan hasil transparan yang siap digunakan."
                 href="/remove-background"
                 icon={Scissors}
               />
               <ToolCard 
-                title="Compress PDF"
-                description="Reduce PDF file size quickly and easily for easier sharing and faster uploads."
+                title="Kompres PDF"
+                description="Kurangi ukuran file PDF agar lebih mudah dibagikan, diunggah, dan disimpan."
                 href="/pdf-compressor"
                 icon={FileText}
               />
@@ -52,7 +51,6 @@ export default function Home() {
         </section>
       </main>
       
-      <Footer />
     </div>
   );
 }

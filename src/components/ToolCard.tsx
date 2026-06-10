@@ -35,7 +35,7 @@ export default function ToolCard({
         {description}
       </p>
       <div className="flex items-center gap-2 text-sm font-bold text-primary">
-        Open Tool
+        Mulai
         <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
       </div>
     </Link>

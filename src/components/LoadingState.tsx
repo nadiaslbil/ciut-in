@@ -7,7 +7,7 @@ interface LoadingStateProps {
 }
 
 export default function LoadingState({
-  message = "Processing...",
+  message = "Sedang memproses...",
   className,
 }: LoadingStateProps) {
   return (
@@ -20,7 +20,7 @@ export default function LoadingState({
         {message}
       </p>
       <p className="text-sm text-muted-foreground mt-2 max-w-xs">
-        This might take a few moments depending on the file size.
+        Mohon tunggu sebentar, proses ini bergantung pada ukuran file Anda.
       </p>
     </div>
   );

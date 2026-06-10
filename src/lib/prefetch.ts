@@ -18,9 +18,9 @@ export async function prefetchRemoveBgModel() {
 
     // We use 'isnet_quint8' which is equivalent to 'small' model
     await preload(config);
-    console.log("AI Model pre-fetched successfully");
+    console.log("Sistem pengolah gambar siap digunakan");
   } catch (error) {
     // Fail silently as this is just an optimization
-    console.warn("Failed to pre-fetch AI model (this is an optimization):", error);
+    console.warn("Gagal menyiapkan pengolah gambar di latar belakang (hanya optimasi):", error);
   }
 }
