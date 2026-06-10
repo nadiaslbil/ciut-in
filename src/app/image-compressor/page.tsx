@@ -60,7 +60,7 @@ export default function ImageCompressorPage() {
     <div className="flex flex-col min-h-screen">
       <Navbar />
       
-      <main className="flex-grow py-20 bg-background">
+      <main className="flex-grow py-10 bg-background">
         <div className="container mx-auto px-4">
           <PageHeader 
             title="Compress Image" 

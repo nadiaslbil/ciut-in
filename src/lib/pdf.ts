@@ -1,35 +1,55 @@
-import { PDFDocument } from 'pdf-lib';
-
 export async function compressPdf(file: File) {
   try {
+    // Dynamic imports to avoid SSR issues
+    const pdfjs = await import('pdfjs-dist');
+    const { jsPDF } = await import('jspdf');
+
+    // Set worker path to local file in public folder for reliability
+    pdfjs.GlobalWorkerOptions.workerSrc = '/workers/pdf.worker.min.mjs';
+
     const arrayBuffer = await file.arrayBuffer();
-    const pdfDoc = await PDFDocument.load(arrayBuffer);
+    const loadingTask = pdfjs.getDocument({ data: arrayBuffer });
+    const pdf = await loadingTask.promise;
     
-    // Create a new document to strip away unused objects and metadata
-    const compressedDoc = await PDFDocument.create();
-    
-    // Copy all pages from the original document
-    const pages = await compressedDoc.copyPages(pdfDoc, pdfDoc.getPageIndices());
-    pages.forEach((page) => compressedDoc.addPage(page));
-
-    // Flatten forms if any (reduces size by converting interactive fields to static content)
-    const form = compressedDoc.getForm();
-    try {
-      form.flatten();
-    } catch (e) {
-      // Ignore if flattening fails or no forms exist
-    }
-
-    // Save with maximum structural optimization
-    const compressedPdfBytes = await compressedDoc.save({
-      useObjectStreams: true,
-      addDefaultPage: false,
-      objectsPerStream: 50, // Denser object streams
+    const doc = new jsPDF({
+      orientation: 'p',
+      unit: 'px',
+      compress: true
     });
 
-    return new Blob([compressedPdfBytes as any], { type: 'application/pdf' });
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1.5 });
+      
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) continue;
+
+      canvas.height = viewport.height;
+      canvas.width = viewport.width;
+
+      await page.render({
+        canvasContext: context,
+        viewport: viewport,
+        canvas: canvas as any
+      }).promise;
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.6);
+      
+      if (i > 1) {
+        doc.addPage([viewport.width, viewport.height], viewport.width > viewport.height ? 'l' : 'p');
+      } else {
+        doc.deletePage(1);
+        doc.addPage([viewport.width, viewport.height], viewport.width > viewport.height ? 'l' : 'p');
+      }
+
+      doc.addImage(imgData, 'JPEG', 0, 0, viewport.width, viewport.height, undefined, 'FAST');
+    }
+
+    const compressedPdfBlob = doc.output('blob');
+    return compressedPdfBlob;
   } catch (error) {
-    console.error("PDF compression error:", error);
+    console.error("Aggressive PDF compression error:", error);
     throw error;
   }
 }

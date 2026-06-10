@@ -1,4 +1,4 @@
-import { preload } from "@imgly/background-removal";
+import type { Config } from "@imgly/background-removal";
 
 /**
  * Pre-fetches the background removal model in the background.
@@ -6,11 +6,21 @@ import { preload } from "@imgly/background-removal";
  */
 export async function prefetchRemoveBgModel() {
   try {
-    // We use the 'small' model as configured in our lib
-    await preload({ model: 'small' });
+    // Dynamic import to ensure this only runs on the client and 
+    // to avoid potential issues with Turbopack/Next.js bundling
+    const { preload } = await import("@imgly/background-removal");
+    
+    const config: Config = {
+      model: 'isnet_quint8',
+      // Correct official CDN path for @imgly/background-removal-data
+      publicPath: 'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/',
+    };
+
+    // We use 'isnet_quint8' which is equivalent to 'small' model
+    await preload(config);
     console.log("AI Model pre-fetched successfully");
   } catch (error) {
     // Fail silently as this is just an optimization
-    console.error("Failed to pre-fetch AI model:", error);
+    console.warn("Failed to pre-fetch AI model (this is an optimization):", error);
   }
 }
